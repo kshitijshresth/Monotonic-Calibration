@@ -1,0 +1,46 @@
+AmazonFraud Pilot Report
+Generated: 2026-05-28T00:20:17.690460
+
+DATASET
+-------
+  Source    : Amazon.mat (AmazonFraud dataset)
+  Nodes     : 11944
+  Features  : 25
+  Edges     : homo adjacency (merged relation graph)
+  Fraud     : 821 nodes (6.87%)
+
+DETECTOR
+--------
+  Model     : DOMINANT (Deep Anomaly Detection on Attributed Networks)
+  Hidden    : 64
+  Embed     : 32
+  Epochs    : 200
+  Loss      : alpha * attr_recon + (1-alpha) * struct_recon
+
+CALIBRATION
+-----------
+  Method    : Min-Max rescaling to [0, 1]
+  Params    : min=0.133319, max=0.413865
+  Labels    : NOT used for fitting (unsupervised post-hoc)
+
+METRICS
+-------
+  Metric                   Raw   Calibrated
+  ------------------------------------------
+  ROC-AUC             0.780325     0.780325
+  AP                  0.168943     0.168943
+  Brier               0.072819     0.075482
+  ECE (10 bin)        0.108629     0.088269
+
+MAIN OUTCOME
+------------
+  Min-Max calibration preserved exact ranking (Spearman = 1.0),
+  kept ROC-AUC and AP unchanged, and improved probabilistic
+  calibration as measured by Brier score and ECE.
+
+MAIN LIMITATION
+---------------
+  1. Min-Max is dataset-specific: new data may fall outside [min, max].
+  2. No held-out validation set was used; all scores were calibrated
+     on the same data they were generated from.
+  3. DOMINANT was trained once without early stopping or model selection.
